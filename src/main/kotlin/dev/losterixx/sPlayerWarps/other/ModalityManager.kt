@@ -14,7 +14,7 @@ object ModalityManager {
     private val DEFAULT_MODALITIES = mapOf(
         SURVIVAL to listOf(
             "world", "overworld", "world_nether", "the_nether", "world_the_end", "the_end",
-            "spawnwarps", "SpawnWarps", "dimensionalhome", "galactifun_space",
+            "dimensionalhome", "galactifun_space",
             "world_galactifun_earth_orbit", "world_galactifun_enceladus", "world_galactifun_io",
             "world_galactifun_mars", "world_galactifun_moon", "world_galactifun_the_moon",
             "world_galactifun_titan", "world_galactifun_venus"
@@ -31,7 +31,7 @@ object ModalityManager {
     )
 
     private val DEFAULT_DENIED = setOf(
-        "boss_arena", "boss_dimension", "drakes_bosses", "nlogin_limbo", "laboratorio"
+        "boss_arena", "boss_dimension", "drakes_bosses", "nlogin_limbo", "laboratorio", "spawnwarps"
     )
 
     @JvmOverloads
@@ -60,8 +60,8 @@ object ModalityManager {
             w.startsWith("oneblock") -> ONEBLOCK
             w.startsWith("bskyblock") -> SKYBLOCK
             w.startsWith("clasico") -> CLASICO
-            w.startsWith("onechunk") && config?.getBoolean("modalities.isolate-onechunk", false) == true -> ONECHUNK
-            else -> SURVIVAL
+            w.startsWith("onechunk") -> if (config?.getBoolean("modalities.isolate-onechunk", false) == true) ONECHUNK else SURVIVAL
+            else -> "unknown"
         }
     }
 

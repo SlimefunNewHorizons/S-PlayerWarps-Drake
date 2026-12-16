@@ -67,4 +67,14 @@ class ModalityManagerTest {
         assertFalse(ModalityManager.isSameModality("world", null, config()))
         assertFalse(ModalityManager.isSameModality(null, "world", config()))
     }
+
+    @Test
+    fun `lobby and unknown worlds fail closed instead of routing to survival`() {
+        val settings = config()
+        assertEquals("denied", ModalityManager.getModality("spawnwarps", settings))
+        assertFalse(ModalityManager.isSameModality("spawnwarps", "world", settings))
+        assertEquals("unknown", ModalityManager.getModality("mystery_world_99", settings))
+        assertFalse(ModalityManager.isSameModality("mystery_world_99", "world", settings))
+        assertFalse(ModalityManager.isSameModality("mystery_world_99", "mystery_world_99", settings))
+    }
 }
